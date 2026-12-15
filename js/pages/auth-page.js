@@ -1,11 +1,10 @@
 /**
  * Student authentication gate controller (auth.html).
- * Supports both hosted ./data.csv and local FileUp data.csv.
+ * Student roster is the hosted ./data.csv.
  * Test content is fetched live from the DB-en site (questions.txt + answers.txt).
  */
 
 import { CONFIG } from '../core/config.js';
-import { bindFileUpZone, formatBytes } from '../core/fileup.js';
 import { enforceOsGateOrRedirect, detectOperatingSystem } from '../security/os-gate.js';
 import { hasAttempted } from '../core/attempt-lock.js';
 import { saveStudentSession } from '../core/session-store.js';
@@ -61,14 +60,6 @@ function initAuthPage() {
   const errorBox = document.getElementById('auth-error');
   const submitBtn = document.getElementById('login-submit-btn');
 
-  const csvDropzone = document.getElementById('auth-csv-dropzone');
-  const csvFileInput = document.getElementById('auth-csv-file');
-  const csvStatusBox = document.getElementById('auth-csv-status');
-  const csvStatusText = document.getElementById('auth-csv-status-text');
-  const csvClearBtn = document.getElementById('auth-csv-clear');
-
-  let localCsvText = null;
-
   if (!form) return;
 
   const showError = (msg) => {
@@ -80,35 +71,6 @@ function initAuthPage() {
     errorBox.textContent = '';
     errorBox.hidden = true;
   };
-
-  bindFileUpZone({
-    zoneEl: csvDropzone,
-    inputEl: csvFileInput,
-    acceptExtensions: ['.csv'],
-    onFileLoaded: (text, file) => {
-      clearError();
-      const parsed = parseCsv(text);
-      if (parsed.length === 0) {
-        showError('The uploaded CSV file has no student rows.');
-        return;
-      }
-      localCsvText = text;
-      if (csvStatusText) {
-        csvStatusText.textContent = `Loaded ${file.name} (${formatBytes(file.size)}, ${parsed.length} student${parsed.length === 1 ? '' : 's'})`;
-      }
-      if (csvStatusBox) csvStatusBox.hidden = false;
-    },
-    onError: (msg) => showError(msg)
-  });
-
-  if (csvClearBtn) {
-    csvClearBtn.addEventListener('click', () => {
-      localCsvText = null;
-      if (csvFileInput) csvFileInput.value = '';
-      if (csvStatusBox) csvStatusBox.hidden = true;
-      clearError();
-    });
-  }
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -126,14 +88,11 @@ function initAuthPage() {
     submitBtn.textContent = 'Verifying...';
 
     try {
-      let csvText = localCsvText;
-      if (!csvText) {
-        const response = await fetch(CONFIG.DATA_CSV_PATH);
-        if (!response.ok) {
-          throw new Error(`Unable to load student roster (HTTP ${response.status}).`);
-        }
-        csvText = await response.text();
+      const response = await fetch(CONFIG.DATA_CSV_PATH);
+      if (!response.ok) {
+        throw new Error(`Unable to load student roster (HTTP ${response.status}).`);
       }
+      const csvText = await response.text();
 
       const records = parseCsv(csvText);
 
