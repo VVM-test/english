@@ -55,6 +55,12 @@ export const CONFIG = Object.freeze({
   // Default Discord Webhook URL
   DEFAULT_WEBHOOK_URL: 'https://discord.com/api/webhooks/1582185824089407569/ceSNSM2Y06eCE9Ca_GllcDKssjQ5Tldh-7R85lwBFiB8HE2GqswUQacfLR5XVXxfKXAV',
 
+  // Test content (questions.txt + answers.txt) is hosted in the DB-en repo / GitHub Pages site.
+  // Teachers edit those two files there; the portal fetches them fresh at student login.
+  TEST_BASE_URL: 'https://vvm-test.github.io/DB-en/',
+  QUESTIONS_FILE: 'questions.txt',
+  ANSWERS_FILE: 'answers.txt',
+
   // Data file path (relative to root for GitHub Pages subpath compatibility)
   DATA_CSV_PATH: './data.csv'
 });

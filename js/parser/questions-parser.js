@@ -3,6 +3,7 @@
  * CRITICAL PRIVACY RULE: Discards "How to answer:" and "--> Source:" completely.
  */
 
+import { parseDurationMinutes } from './duration.js';
 import { cleanQuestionStem } from './stem-cleaner.js';
 
 export function parseQuestions(rawText) {
@@ -25,9 +26,9 @@ export function parseQuestions(rawText) {
   }
 
   let timeLimitMinutes = null;
-  const maxTimeMatch = rawText.match(/Max\s*Time:\s*(\d+)\s*minutes?/i);
+  const maxTimeMatch = rawText.match(/Max\s*Time:\s*([^|(\n]+)/i);
   if (maxTimeMatch) {
-    timeLimitMinutes = parseInt(maxTimeMatch[1], 10);
+    timeLimitMinutes = parseDurationMinutes(maxTimeMatch[1]);
   }
 
   const questions = [];

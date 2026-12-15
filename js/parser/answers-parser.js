@@ -1,3 +1,4 @@
+import { parseDurationMinutes } from './duration.js';
 /**
  * Parser for answers.txt (answer key for MCQ & Fill-Up, fallback time limit, exam strategy).
  */
@@ -10,12 +11,12 @@ export function parseAnswers(rawText) {
   const normalized = rawText.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
 
   let timeLimitMinutes = null;
-  const fallbackMatch = normalized.match(/Maximum\s*Time\s*for\s*All\s*\d+\s*Questions:\s*(\d+)\s*minutes?/i);
+  const fallbackMatch = normalized.match(/Maximum\s*Time\s*for\s*All\s*\d+\s*Questions:\s*([^|(\n]+)/i);
   if (fallbackMatch) {
-    timeLimitMinutes = parseInt(fallbackMatch[1], 10);
+    timeLimitMinutes = parseDurationMinutes(fallbackMatch[1]);
   } else {
-    const genericMatch = normalized.match(/Max(?:imum)?\s*Time:\s*(\d+)\s*minutes?/i);
-    if (genericMatch) timeLimitMinutes = parseInt(genericMatch[1], 10);
+    const genericMatch = normalized.match(/Max(?:imum)?\s*Time:\s*([^|(\n]+)/i);
+    if (genericMatch) timeLimitMinutes = parseDurationMinutes(genericMatch[1]);
   }
 
   const answerKey = {};

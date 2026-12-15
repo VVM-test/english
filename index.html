@@ -287,7 +287,7 @@
       </div>
 
       <div id="teacher-passcode-gate" class="teacher-gate">
-        <p class="muted-text">Enter the teacher passcode to configure MCQ / Fill-Up tests and encrypt <code>data.csv</code> (default: <code>1234</code>).</p>
+        <p class="muted-text">Enter the teacher passcode to build the student roster <code>data.csv</code>. Test questions live in the DB-en repo.</p>
         <div class="inline-form">
           <input type="password" id="teacher-passcode-input" placeholder="Passcode" autocomplete="off" />
           <button type="button" id="teacher-unlock-btn" class="btn btn-primary">Unlock</button>
@@ -298,7 +298,7 @@
       <div id="teacher-workspace" class="teacher-workspace" hidden>
         <div id="teacher-alert" class="alert-banner" hidden></div>
 
-        <section class="teacher-section">
+        <section class="teacher-section" hidden>
           <div class="section-head">
             <h3>1. Test Files (<code>questions.txt</code> &amp; <code>answers.txt</code>)</h3>
             <button type="button" id="teacher-load-sample-btn" class="btn btn-secondary btn-sm">
@@ -331,7 +331,7 @@
           <div id="teacher-preview-box" class="preview-box" hidden></div>
         </section>
 
-        <section class="teacher-section">
+        <section class="teacher-section" hidden>
           <h3>2. Discord Webhook URL</h3>
           <div class="inline-form">
             <input type="url" id="teacher-webhook-url" placeholder="https://discord.com/api/webhooks/..." />

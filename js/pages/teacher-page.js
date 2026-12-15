@@ -8,7 +8,6 @@ import { bindFileUpZone, formatBytes } from '../core/fileup.js';
 import { getTeacherWebhook, saveTeacherWebhook } from '../core/session-store.js';
 import { buildTestPayload } from '../parser/payload-builder.js';
 import { computePasswordHash } from '../crypto/hashing.js';
-import { encryptRunningCode } from '../crypto/cipher.js';
 import { escapeCsvField } from '../crypto/encoding.js';
 import { sendDiscordPayload } from '../discord/transport.js';
 
@@ -294,34 +293,28 @@ export function initTeacherDashboard() {
     generateCsvBtn.addEventListener('click', async () => {
       try {
         if (roster.length === 0) throw new Error('Add at least one student to the roster.');
-        const webhookUrl = (webhookInput?.value || '').trim();
-        saveTeacherWebhook(webhookUrl);
-        const testPayload = buildTestPayload(qTextarea.value, aTextarea.value, webhookUrl);
-
         generateCsvBtn.disabled = true;
-        generateCsvBtn.textContent = 'Encrypting...';
+        generateCsvBtn.textContent = 'Generating...';
 
-        const csvLines = ['roll_number,student_name,password_hash,encrypted_running_code'];
+        const csvLines = ['roll_number,student_name,password_hash'];
         for (const student of roster) {
           const passwordHash = await computePasswordHash(student.rollNumber, student.password);
-          const encrypted = await encryptRunningCode(testPayload, student.rollNumber, student.password);
           csvLines.push(
             [
               escapeCsvField(student.rollNumber),
               escapeCsvField(student.studentName),
-              escapeCsvField(passwordHash),
-              escapeCsvField(encrypted)
+              escapeCsvField(passwordHash)
             ].join(',')
           );
         }
 
         csvOutputEl.value = csvLines.join('\n');
-        showTeacherAlert(`Generated encrypted data.csv for ${roster.length} student(s).`);
+        showTeacherAlert(`Generated data.csv for ${roster.length} student(s).`);
       } catch (err) {
         showTeacherAlert(err.message || 'Failed to generate CSV.', true);
       } finally {
         generateCsvBtn.disabled = false;
-        generateCsvBtn.textContent = 'Generate Encrypted data.csv';
+        generateCsvBtn.textContent = 'Generate data.csv';
       }
     });
   }

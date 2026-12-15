@@ -1,6 +1,7 @@
 /**
  * Student authentication gate controller (auth.html).
  * Supports both hosted ./data.csv and local FileUp data.csv.
+ * Test content is fetched live from the DB-en site (questions.txt + answers.txt).
  */
 
 import { CONFIG } from '../core/config.js';
@@ -9,13 +10,38 @@ import { enforceOsGateOrRedirect, detectOperatingSystem } from '../security/os-g
 import { hasAttempted } from '../core/attempt-lock.js';
 import { saveStudentSession } from '../core/session-store.js';
 import { computePasswordHash } from '../crypto/hashing.js';
-import { decryptRunningCode } from '../crypto/cipher.js';
+import { buildTestPayload } from '../parser/payload-builder.js';
 import { parseCsv } from '../crypto/csv-parser.js';
 
 function registerOfflineWorker() {
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
+}
+
+async function fetchHostedText(fileName) {
+  const url = `${CONFIG.TEST_BASE_URL}${fileName}?t=${Date.now()}`;
+  const res = await fetch(url, { cache: 'no-store' });
+  if (!res.ok) throw new Error(`Unable to load ${fileName} (HTTP ${res.status}). Please try again.`);
+  return res.text();
+}
+
+async function loadHostedTest() {
+  let questionsText;
+  let answersText;
+  try {
+    [questionsText, answersText] = await Promise.all([
+      fetchHostedText(CONFIG.QUESTIONS_FILE),
+      fetchHostedText(CONFIG.ANSWERS_FILE)
+    ]);
+  } catch (err) {
+    throw new Error(
+      err.message && err.message.startsWith('Unable to load')
+        ? err.message
+        : 'Could not load the test. Check your internet connection and try again.'
+    );
+  }
+  return buildTestPayload(questionsText, answersText, CONFIG.DEFAULT_WEBHOOK_URL);
 }
 
 function initAuthPage() {
@@ -126,11 +152,7 @@ function initAuthPage() {
         return;
       }
 
-      const testPayload = await decryptRunningCode(
-        student.encrypted_running_code,
-        rollNumber,
-        password
-      );
+      const testPayload = await loadHostedTest();
 
       if (hasAttempted(testPayload.testId, rollNumber)) {
         showError(
