@@ -6,7 +6,7 @@
  * Discord webhook payloads when connectivity recovers.
  */
 
-const CACHE_NAME = 'vvmg-exam-portal-v5';
+const CACHE_NAME = 'vvmg-exam-portal-v6';
 const QUEUE_CACHE_NAME = 'vvmg-discord-queue-v1';
 
 const STATIC_ASSETS = [
@@ -20,6 +20,7 @@ const STATIC_ASSETS = [
   './css/base.css',
   './css/exam.css',
   './css/layout.css',
+  './css/mobile.css',
   './css/results.css',
   './css/tokens.css',
   './css/warning.css',

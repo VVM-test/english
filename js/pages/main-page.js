@@ -427,7 +427,7 @@ function initPortal() {
       });
 
       if (res.ok) {
-        discordPill.textContent = 'Sent to Teacher';
+        discordPill.textContent = 'Submitted';
         discordPill.className = 'status-pill pill-success';
         retryBtn.hidden = true;
       } else if (res.queued) {
