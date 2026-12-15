@@ -4,7 +4,6 @@
  */
 
 import { CONFIG } from '../core/config.js';
-import { initThemeControls } from '../core/theme.js';
 import { bindFileUpZone, formatBytes } from '../core/fileup.js';
 import { enforceOsGateOrRedirect, detectOperatingSystem } from '../security/os-gate.js';
 import { hasAttempted } from '../core/attempt-lock.js';
@@ -20,7 +19,6 @@ function registerOfflineWorker() {
 }
 
 function initAuthPage() {
-  initThemeControls();
   if (!enforceOsGateOrRedirect()) return;
   registerOfflineWorker();
 

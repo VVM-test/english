@@ -1,4 +1,4 @@
-/* Reset, typography, inputs, buttons, cards, badges, FileUp & dark mode */
+/* Reset, typography, inputs, buttons, cards, badges, FileUp  */
 
 *,
 *::before,
@@ -25,10 +25,6 @@ body {
   -webkit-text-size-adjust: 100%;
 }
 
-[data-theme="dark"] body {
-  background: linear-gradient(125deg, #090d16, #0f172a, #1e1b4b, #0f172a, #0b1120);
-  background-size: 300% 300%;
-}
 
 body.modal-open {
   overflow: hidden;
@@ -81,10 +77,6 @@ code {
   border-radius: 5px;
 }
 
-[data-theme="dark"] code {
-  background: rgba(99, 102, 241, 0.2);
-  color: #c7d2fe;
-}
 
 .muted-text {
   color: var(--text-secondary);
@@ -118,10 +110,6 @@ code {
   animation: fadeSlideUp 0.36s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-[data-theme="dark"] .card {
-  background: rgba(17, 24, 39, 0.9);
-  border-color: rgba(148, 163, 184, 0.16);
-}
 
 .brand-badge {
   display: inline-block;
@@ -191,26 +179,17 @@ code {
 
 .btn-secondary { background: #e0e7ff; color: var(--brand-navy); }
 .btn-secondary:hover:not(:disabled) { background: #c7d2fe; }
-[data-theme="dark"] .btn-secondary { background: #1e293b; color: #e2e8f0; border-color: #334155; }
-[data-theme="dark"] .btn-secondary:hover:not(:disabled) { background: #334155; }
 
 .btn-outline {
   background: rgba(255, 255, 255, 0.9);
   border-color: var(--border);
   color: var(--text-primary);
 }
-[data-theme="dark"] .btn-outline {
-  background: rgba(30, 41, 59, 0.85);
-}
 .btn-outline.active {
   background: linear-gradient(135deg, #fef3c7, #fde68a);
   border-color: var(--warning);
   color: #92400e;
   box-shadow: 0 4px 12px rgba(217, 119, 6, 0.22);
-}
-[data-theme="dark"] .btn-outline.active {
-  background: rgba(217, 119, 6, 0.28);
-  color: #fcd34d;
 }
 
 .btn-danger {
@@ -262,8 +241,6 @@ code {
 }
 .alert-danger { background: var(--danger-soft); color: #991b1b; border: 1px solid #fecaca; }
 .alert-success { background: var(--success-soft); color: #065f46; border: 1px solid #a7f3d0; }
-[data-theme="dark"] .alert-danger { color: #fecaca; border-color: rgba(220, 38, 38, 0.5); }
-[data-theme="dark"] .alert-success { color: #a7f3d0; border-color: rgba(5, 150, 105, 0.5); }
 
 /* FileUp Drag & Drop Zone */
 .fileup-zone {
@@ -323,8 +300,5 @@ code {
   font-weight: 600;
 }
 
-[data-theme="dark"] .fileup-status {
-  color: #a7f3d0;
-}
 
 .desktop-only { display: none; }

@@ -30,22 +30,6 @@
   --grad-danger: linear-gradient(135deg, #dc2626 0%, #e11d48 100%);
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
   --q-font-scale: 1;
+  color-scheme: light;
 }
 
-[data-theme="dark"] {
-  --bg: #0b1120;
-  --surface: #111827;
-  --surface-muted: #1e293b;
-  --brand-navy: #e0e7ff;
-  --brand-indigo: #a5b4fc;
-  --brand-blue-soft: rgba(37, 99, 235, 0.18);
-  --brand-violet-soft: rgba(124, 58, 237, 0.18);
-  --text-primary: #f1f5f9;
-  --text-secondary: #94a3b8;
-  --border: #334155;
-  --border-light: #1e293b;
-  --success-soft: rgba(5, 150, 105, 0.22);
-  --warning-soft: rgba(217, 119, 6, 0.22);
-  --danger-soft: rgba(220, 38, 38, 0.22);
-  --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
-}

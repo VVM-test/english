@@ -6,7 +6,7 @@
 
 import { CONFIG } from '../core/config.js';
 import { sfx } from '../core/sound-fx.js';
-import { initThemeControls, getSavedFontScale, applyFontScale } from '../core/theme.js';
+import { getSavedFontScale, applyFontScale } from '../core/theme.js';
 import { hasAttempted, markAttempted } from '../core/attempt-lock.js';
 import { clearExamProgress, loadExamProgress, saveExamProgress } from '../core/progress-store.js';
 import { clearStudentSession, loadStudentSession } from '../core/session-store.js';
@@ -19,7 +19,6 @@ import { QuestionPalette } from '../exam/palette.js';
 import { ExamTimer, formatMMSS } from '../exam/timer.js';
 import { gradeExam } from '../exam/grader.js';
 import { renderResultsScreen } from '../exam/results-renderer.js';
-import { ExamGamification, showGameToast } from '../exam/gamification.js';
 import { initTeacherDashboard } from './teacher-page.js';
 
 async function registerServiceWorker() {
@@ -33,7 +32,6 @@ async function registerServiceWorker() {
 }
 
 function initPortal() {
-  initThemeControls();
   let currentFontScale = applyFontScale(getSavedFontScale());
 
   registerServiceWorker();
@@ -54,8 +52,14 @@ function initPortal() {
   };
 
   const session = loadStudentSession();
+  const isTeacherUrl = new URLSearchParams(window.location.search).get('teacher') === '1';
+  const goToLogin = () => {
+    if (isTeacherUrl) { showView(viewEntry); return; }
+    window.location.replace('./auth.html');
+  };
+
   if (!session || !session.test) {
-    showView(viewEntry);
+    goToLogin();
     return;
   }
 
@@ -66,7 +70,7 @@ function initPortal() {
   if (hasAttempted(test.testId, rollNumber)) {
     clearStudentSession();
     clearExamProgress(test.testId, rollNumber);
-    showView(viewEntry);
+    goToLogin();
     return;
   }
 
@@ -102,10 +106,6 @@ function initPortal() {
   let examTimer = null;
   let isSubmitted = false;
   const scratchpadNotes = new Map();
-  const gamification = new ExamGamification();
-  const hudXpEl = document.getElementById('hud-level-xp');
-  const hudStreakEl = document.getElementById('hud-streak');
-  const toastLayerEl = document.getElementById('game-toast-layer');
 
   const timerEl = document.getElementById('exam-timer');
   const sneakPillEl = document.getElementById('exam-sneak-pill');
@@ -168,33 +168,6 @@ function initPortal() {
   const syncClearBtnState = (qNumber) => {
     if (!clearAnswerBtn || !palette) return;
     clearAnswerBtn.disabled = !palette.getAnswer(qNumber);
-  };
-
-  const updateGameHud = () => {
-    const lvl = gamification.getLevelInfo();
-    if (hudXpEl) hudXpEl.textContent = `Lv.${lvl.level} ${lvl.title} • ${gamification.xp} XP`;
-    if (hudStreakEl) {
-      hudStreakEl.textContent = gamification.streak >= 3 ? `🔥 Streak: ${gamification.streak}x` : `Streak: ${gamification.streak}x`;
-      hudStreakEl.classList.toggle('hot', gamification.streak >= 3);
-    }
-  };
-
-  const rewardQuestionAnswer = (qNumber) => {
-    const counts = palette.getCounts();
-    const res = gamification.recordAnswer(qNumber, counts.answered, counts.total);
-    updateGameHud();
-    if (res.xpGained > 0) {
-      if (res.milestoneMsg) {
-        sfx.playMilestone();
-        showGameToast(toastLayerEl, res.milestoneMsg, 'milestone');
-      } else if (res.streak >= 3) {
-        sfx.playComboUp();
-        showGameToast(toastLayerEl, `🔥 ${res.streak}x Streak! +${res.xpGained} XP`, 'streak');
-      } else {
-        sfx.playXpChime();
-        showGameToast(toastLayerEl, `+${res.xpGained} XP`, 'xp');
-      }
-    }
   };
 
   const renderQuestion = (index) => {
@@ -279,8 +252,6 @@ function initPortal() {
           const currentSel = palette.getAnswer(q.number);
           const nextVal = currentSel === letter ? null : letter;
           palette.setAnswer(q.number, nextVal);
-          if (nextVal) rewardQuestionAnswer(q.number);
-          else { gamification.resetStreak(); updateGameHud(); }
           persistProgress();
           renderQuestion(index);
         });
@@ -323,8 +294,6 @@ function initPortal() {
       if (!q) return;
       sfx.playTick();
       palette.setAnswer(q.number, null);
-      gamification.resetStreak();
-      updateGameHud();
       persistProgress();
       renderQuestion(palette.currentIndex);
     });
@@ -389,9 +358,7 @@ function initPortal() {
       grade,
       timeTakenFormatted,
       sneakOutCount,
-      reasonNote,
-      totalXp: gamification.xp,
-      bestStreak: gamification.bestStreak
+      reasonNote
     });
 
     const discordPill = document.getElementById('res-discord-status');

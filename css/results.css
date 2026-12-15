@@ -6,22 +6,6 @@
   border-top: 5px solid var(--success);
 }
 
-.confetti-layer {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.confetti-piece {
-  position: absolute;
-  top: 0;
-  width: 10px;
-  height: 14px;
-  border-radius: 3px;
-  animation: confettiFall 2.2s ease-out forwards;
-}
-
 .results-header { text-align: center; margin-bottom: 18px; }
 
 .score-hero {
@@ -101,9 +85,6 @@
 .pill-pending { background: var(--warning-soft); color: #92400e; }
 .pill-success { background: var(--success-soft); color: #065f46; }
 .pill-danger { background: var(--danger-soft); color: #991b1b; }
-[data-theme="dark"] .pill-pending { color: #fcd34d; }
-[data-theme="dark"] .pill-success { color: #6ee7b7; }
-[data-theme="dark"] .pill-danger { color: #fecaca; }
 
 .results-footer-note { font-size: 0.88rem; color: var(--text-secondary); text-align: center; margin-bottom: 16px; }
 
@@ -141,36 +122,3 @@
 .roster-item { display: flex; justify-content: space-between; align-items: center; background: var(--surface-muted); border: 1px solid var(--border-light); padding: 8px 12px; border-radius: 10px; }
 .btn-icon-remove { background: none; border: none; color: var(--danger); font-size: 1.25rem; cursor: pointer; padding: 0 6px; }
 
-/* Gamified Rank & Achievement Badges */
-.rank-banner {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(124, 58, 237, 0.16));
-  border: 1.5px solid rgba(124, 58, 237, 0.35);
-  font-weight: 800;
-  font-size: 0.94rem;
-  color: var(--brand-indigo);
-  margin-bottom: 12px;
-}
-
-.achievements-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin-bottom: 16px;
-}
-
-.achievement-chip {
-  padding: 5px 12px;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  background: var(--surface-muted);
-  border: 1px solid var(--border);
-  color: var(--text-primary);
-  animation: fadeSlideUp 0.35s ease backwards;
-}

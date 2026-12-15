@@ -19,20 +19,13 @@
     <section class="card entry-card">
       <div class="section-head" style="margin-bottom: 10px;">
         <div class="brand-badge" style="margin-bottom: 0;">Velammal Vidyalaya Mangadu (VVMG)</div>
-        <button type="button" class="btn-theme-pill" data-theme-toggle aria-label="Toggle theme">
-          Theme: Light
-        </button>
       </div>
       <h1>VVMG Enterprise Assessment Portal</h1>
       <p class="muted-text">
-        Students: sign in with your Roll Number and Unique Password on an Android or Linux device.
-        Teachers: open Teacher Setup to prepare encrypted <code>data.csv</code> rosters for MCQ and Fill-Up tests.
+        Sign in with your Roll Number and Unique Password on an Android or Linux device.
       </p>
       <div class="entry-actions">
         <a href="./auth.html" class="btn btn-primary btn-lg">Student Login</a>
-        <button type="button" class="btn btn-secondary btn-lg" data-open-teacher>
-          Teacher Setup
-        </button>
       </div>
       <footer class="enterprise-footer">
         Engineered by <strong>Indian Software Development Association</strong> for <strong>Velammal Vidyalaya Mangadu (VVMG)</strong>
@@ -50,9 +43,6 @@
           <p id="lobby-student-meta" class="student-meta"></p>
         </div>
         <div style="display:flex; gap:8px; align-items:center;">
-          <button type="button" class="btn-theme-pill" data-theme-toggle aria-label="Toggle theme">
-            Theme: Light
-          </button>
           <button type="button" id="lobby-logout-btn" class="btn btn-ghost btn-sm">Sign Out</button>
         </div>
       </div>
@@ -82,8 +72,8 @@
         All tab/app switches are timestamped.
       </div>
 
-      <button type="button" id="lobby-start-btn" class="btn btn-primary btn-lg btn-block btn-mission-launch">
-        Launch Mission (+25 XP / Question)
+      <button type="button" id="lobby-start-btn" class="btn btn-primary btn-lg btn-block btn-start">
+        Start Test
       </button>
     </section>
   </main>
@@ -100,9 +90,6 @@
           </div>
         </div>
         <div class="exam-header-right">
-          <button type="button" class="btn-sound" data-theme-toggle aria-label="Toggle theme">
-            Theme: Light
-          </button>
           <button type="button" id="btn-sound-toggle" class="btn-sound" aria-label="Toggle sound effects">
             SFX: ON
           </button>
@@ -118,13 +105,6 @@
     </header>
 
     <div id="exam-sneak-banner" class="sneak-banner" role="alert" hidden></div>
-
-    <div id="game-toast-layer" class="game-toast-layer" aria-live="polite"></div>
-
-    <div class="game-hud-bar" aria-label="Mission Progress HUD">
-      <span id="hud-level-xp" class="hud-pill hud-pill-xp">Lv.1 Apprentice &bull; 0 XP</span>
-      <span id="hud-streak" class="hud-pill hud-pill-streak">Streak: 0x</span>
-    </div>
 
     <div class="exam-workspace">
       <section class="question-column">
@@ -212,17 +192,11 @@
   <!-- Results-Only Summary Screen (Strict No-Answers Policy) -->
   <main id="view-results" class="container results-container" hidden>
     <section class="card results-card">
-      <div id="results-confetti" class="confetti-layer" aria-hidden="true"></div>
       <div class="results-header">
         <span class="brand-badge badge-success">Submission Confirmed</span>
         <h1 id="res-test-title">Test Completed</h1>
         <p id="res-student-meta" class="student-meta"></p>
         <p id="res-timestamp" class="muted-text"></p>
-      </div>
-
-      <div style="text-align:center;">
-        <div id="res-rank-banner" class="rank-banner">Rank: Challenger &bull; 0 XP</div>
-        <div id="res-achievements-row" class="achievements-row"></div>
       </div>
 
       <div class="score-hero">

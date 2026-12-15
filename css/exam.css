@@ -219,7 +219,6 @@
   background: linear-gradient(135deg, #eff6ff, #dbeafe);
   box-shadow: 0 6px 18px rgba(37, 99, 235, 0.2);
 }
-[data-theme="dark"] .option-card[data-opt="a"].selected { background: rgba(37, 99, 235, 0.24); }
 .option-card[data-opt="a"].selected .option-badge { background: #2563eb; color: #ffffff; }
 
 .option-card[data-opt="b"].selected {
@@ -227,7 +226,6 @@
   background: linear-gradient(135deg, #f5f3ff, #ede9fe);
   box-shadow: 0 6px 18px rgba(124, 58, 237, 0.2);
 }
-[data-theme="dark"] .option-card[data-opt="b"].selected { background: rgba(124, 58, 237, 0.24); }
 .option-card[data-opt="b"].selected .option-badge { background: #7c3aed; color: #ffffff; }
 
 .option-card[data-opt="c"].selected {
@@ -235,7 +233,6 @@
   background: linear-gradient(135deg, #ecfeff, #cffafe);
   box-shadow: 0 6px 18px rgba(8, 145, 178, 0.2);
 }
-[data-theme="dark"] .option-card[data-opt="c"].selected { background: rgba(8, 145, 178, 0.24); }
 .option-card[data-opt="c"].selected .option-badge { background: #0891b2; color: #ffffff; }
 
 .option-card[data-opt="d"].selected {
@@ -243,7 +240,6 @@
   background: linear-gradient(135deg, #fffbeb, #fef3c7);
   box-shadow: 0 6px 18px rgba(217, 119, 6, 0.2);
 }
-[data-theme="dark"] .option-card[data-opt="d"].selected { background: rgba(217, 119, 6, 0.24); }
 .option-card[data-opt="d"].selected .option-badge { background: #d97706; color: #ffffff; }
 
 .option-text {
@@ -322,9 +318,6 @@
   box-shadow: 0 -4px 18px rgba(30, 27, 75, 0.08);
 }
 
-[data-theme="dark"] .exam-bottom-bar {
-  background: rgba(15, 23, 42, 0.94);
-}
 
 .exam-bottom-bar .btn { flex: 1; padding: 8px 10px; font-size: 0.9rem; }
 
@@ -358,10 +351,6 @@
   border-color: var(--brand-indigo);
 }
 
-[data-theme="dark"] .palette-filter-btn.active {
-  background: var(--brand-violet);
-  border-color: var(--brand-violet);
-}
 
 .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 14px; }
 .palette-empty { grid-column: 1 / -1; text-align: center; font-size: 0.85rem; color: var(--text-secondary); padding: 10px 0; }
@@ -386,11 +375,8 @@
   box-shadow: 0 4px 12px rgba(124, 58, 237, 0.35);
 }
 .palette-tile.status-answered { border-color: var(--success); background: var(--success-soft); color: #065f46; }
-[data-theme="dark"] .palette-tile.status-answered { color: #6ee7b7; }
 .palette-tile.status-marked,
 .palette-tile.status-marked-answered { border-color: var(--warning); background: var(--warning-soft); color: #92400e; }
-[data-theme="dark"] .palette-tile.status-marked,
-[data-theme="dark"] .palette-tile.status-marked-answered { color: #fcd34d; }
 
 .palette-legend { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; font-size: 0.8rem; color: var(--text-secondary); }
 .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
@@ -418,95 +404,11 @@
   animation: slideUpDrawer 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Gamified HUD, Tactile 3D Option Cards & Floating XP Toasts */
-.game-hud-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-  max-width: 960px;
-  margin: 10px auto 0;
-  padding: 0 14px;
-}
-
-.hud-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-size: 0.82rem;
-  font-weight: 800;
-  background: var(--surface);
-  color: var(--text-primary);
-  border: 1.5px solid var(--border);
-  box-shadow: 0 4px 12px rgba(30, 27, 75, 0.08);
-}
-
-.hud-pill-xp {
-  border-color: #8b5cf6;
-  background: linear-gradient(135deg, rgba(124, 58, 237, 0.12), rgba(37, 99, 235, 0.12));
-  color: var(--brand-indigo);
-}
-
-.hud-pill-streak {
-  border-color: #f59e0b;
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(239, 68, 68, 0.12));
-  color: #b45309;
-  transition: transform 0.2s ease;
-}
-
-[data-theme="dark"] .hud-pill-streak { color: #fcd34d; }
-
-.hud-pill-streak.hot {
-  animation: optionPop 0.35s ease;
-  box-shadow: 0 0 16px rgba(245, 158, 11, 0.35);
-}
-
+/* Tactile 3D Option Cards */
 .option-card {
   box-shadow: 0 4px 0 var(--border-light);
 }
 .option-card:active {
   transform: translateY(2px);
   box-shadow: 0 1px 0 var(--border-light);
-}
-
-.btn-mission-launch {
-  animation: glowPulse 2.4s ease-in-out infinite;
-}
-
-.game-toast-layer {
-  position: fixed;
-  top: 78px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 60;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  pointer-events: none;
-}
-
-.game-toast {
-  padding: 8px 16px;
-  border-radius: 999px;
-  font-size: 0.88rem;
-  font-weight: 800;
-  color: #ffffff;
-  background: var(--grad-primary);
-  box-shadow: 0 10px 24px rgba(124, 58, 237, 0.35);
-  animation: toastFloat 1.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  white-space: nowrap;
-}
-
-.game-toast-streak {
-  background: linear-gradient(135deg, #f59e0b, #ef4444);
-  box-shadow: 0 10px 24px rgba(239, 68, 68, 0.35);
-}
-
-.game-toast-milestone {
-  background: linear-gradient(135deg, #059669, #0891b2);
-  box-shadow: 0 10px 24px rgba(5, 150, 105, 0.38);
 }

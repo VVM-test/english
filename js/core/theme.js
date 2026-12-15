@@ -1,43 +1,8 @@
 /**
- * Theme (Light/Dark) and Question Font Scale manager.
+ * Question Font Scale manager.
  */
 
-const THEME_KEY = 'vvmg_portal_theme';
 const FONT_SCALE_KEY = 'vvmg_portal_font_scale';
-
-export function getSavedTheme() {
-  try {
-    return localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light';
-  } catch {
-    return 'light';
-  }
-}
-
-export function applyTheme(theme) {
-  const normalized = theme === 'dark' ? 'dark' : 'light';
-  document.documentElement.setAttribute('data-theme', normalized);
-  try {
-    localStorage.setItem(THEME_KEY, normalized);
-  } catch {
-    // Ignore storage errors
-  }
-  document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
-    btn.textContent = normalized === 'dark' ? 'Theme: Dark' : 'Theme: Light';
-    btn.setAttribute('aria-pressed', normalized === 'dark' ? 'true' : 'false');
-  });
-  return normalized;
-}
-
-export function initThemeControls() {
-  applyTheme(getSavedTheme());
-  document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const next = getSavedTheme() === 'dark' ? 'light' : 'dark';
-      applyTheme(next);
-    });
-  });
-}
-
 export function getSavedFontScale() {
   try {
     const val = parseFloat(localStorage.getItem(FONT_SCALE_KEY) || '1');
