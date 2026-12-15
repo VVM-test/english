@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Login — VVMG Assessment Portal</title>
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/animations.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/auth.css" />
+</head>
+<body>
+  <main class="auth-wrapper">
+    <section class="card auth-card">
+      <div class="auth-top">
+        <span class="brand-badge">VVMG Student Gate</span>
+        <div class="auth-top-right">
+          <button type="button" class="btn-theme-pill" data-theme-toggle aria-label="Toggle theme">
+            Theme: Light
+          </button>
+          <span id="os-status-badge" class="os-badge">Checking Device...</span>
+        </div>
+      </div>
+
+      <h1>Sign In to Your Exam</h1>
+      <p class="muted-text">
+        Enter your assigned Roll Number and Unique Password to decrypt and unlock your test.
+      </p>
+
+      <div id="auth-error" class="alert-banner alert-danger" role="alert" hidden></div>
+
+      <form id="student-login-form" novalidate>
+        <div class="field-group">
+          <label for="roll-number">Roll Number</label>
+          <input
+            type="text"
+            id="roll-number"
+            name="rollNumber"
+            placeholder="e.g. 10B01"
+            autocomplete="username"
+            required
+          />
+        </div>
+
+        <div class="field-group">
+          <label for="student-password">Unique Password</label>
+          <input
+            type="password"
+            id="student-password"
+            name="password"
+            placeholder="Enter your unique password"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+
+        <button type="submit" id="login-submit-btn" class="btn btn-primary btn-lg btn-block">
+          Unlock Exam
+        </button>
+      </form>
+
+      <details class="fileup-details">
+        <summary>Offline FileUp: Load Local <code>data.csv</code></summary>
+        <div id="auth-csv-dropzone" class="fileup-zone">
+          <input type="file" id="auth-csv-file" accept=".csv" aria-label="Upload local data.csv" />
+          <span class="fileup-title">Drop <code>data.csv</code> here or tap to browse</span>
+          <span class="fileup-hint">Authenticate completely offline using a local roster file</span>
+        </div>
+        <div id="auth-csv-status" class="fileup-status" hidden>
+          <span id="auth-csv-status-text"></span>
+          <button type="button" id="auth-csv-clear" class="btn btn-ghost btn-xs">Clear</button>
+        </div>
+      </details>
+
+      <div class="auth-footer">
+        <p class="enterprise-footer" style="margin-bottom:8px;">
+          Velammal Vidyalaya Mangadu (VVMG) &bull; Indian Software Development Association
+        </p>
+        <a href="./index.html?teacher=1" class="text-link">Teacher Setup</a>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/pages/auth-page.js"></script>
+</body>
+</html>
