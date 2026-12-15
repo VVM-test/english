@@ -1,6 +1,6 @@
 /**
  * Main Exam Portal Controller (index.html).
- * Supports MCQ & Fill-Up questions, Dark Mode, Font Scaling, Palette Filters,
+ * Supports MCQ & Fill-Up questions, Font Scaling, Palette Filters,
  * Clear Answer, and in-memory per-question Scratchpad.
  */
 
