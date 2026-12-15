@@ -2,8 +2,12 @@
  * Deterministic test ID generator (FNV-1a) and question stem cleaner.
  */
 
-export function computeTestId(title, questionCount) {
-  const normalized = `${String(title || 'test').trim().toLowerCase()}::${questionCount}`;
+/**
+ * The ID fingerprints the title, time limit and every question, so a different test
+ * published at the same address always gets a new ID (and a fresh attempt).
+ */
+export function computeTestId(title, questionCount, content = '') {
+  const normalized = `${String(title || 'test').trim().toLowerCase()}::${questionCount}::${content}`;
   let hash = 2166136261;
   for (let i = 0; i < normalized.length; i += 1) {
     hash ^= normalized.charCodeAt(i);

@@ -11,7 +11,11 @@ export function buildTestPayload(questionsText, answersText, webhookUrl = '') {
   const parsedA = parseAnswers(answersText);
 
   const timeLimitMinutes = parsedQ.timeLimitMinutes || parsedA.timeLimitMinutes || 30;
-  const testId = computeTestId(parsedQ.title, parsedQ.questions.length);
+  const testId = computeTestId(
+    parsedQ.title,
+    parsedQ.questions.length,
+    `${timeLimitMinutes}|${JSON.stringify(parsedQ.questions)}`
+  );
 
   const missingAnswers = parsedQ.questions
     .filter((q) => !parsedA.answerKey[q.number])

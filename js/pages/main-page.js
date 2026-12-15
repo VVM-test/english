@@ -31,6 +31,13 @@ async function registerServiceWorker() {
   }
 }
 
+function formatMinutes(total) {
+  const h = Math.floor(total / 60);
+  const m = total % 60;
+  if (h === 0) return `${m} min`;
+  return m === 0 ? `${h} hr` : `${h} hr ${m} min`;
+}
+
 function initPortal() {
   let currentFontScale = applyFontScale(getSavedFontScale());
 
@@ -79,7 +86,7 @@ function initPortal() {
   document.getElementById('lobby-test-title').textContent = test.title;
   document.getElementById('lobby-student-meta').textContent = `${studentName} (Roll: ${rollNumber})`;
   document.getElementById('lobby-q-count').textContent = String(test.questions.length);
-  document.getElementById('lobby-time-limit').textContent = `${test.timeLimitMinutes} min`;
+  document.getElementById('lobby-time-limit').textContent = formatMinutes(test.timeLimitMinutes);
   document.getElementById('lobby-max-sneak').textContent = String(CONFIG.MAX_SNEAK_OUTS);
 
   const strategyList = document.getElementById('lobby-strategy-list');
