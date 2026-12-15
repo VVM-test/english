@@ -9,6 +9,7 @@ export function buildSubmissionEmbed({
   testTitle,
   studentName,
   rollNumber,
+  googleEmail,
   score,
   total,
   percentage,
@@ -47,7 +48,7 @@ export function buildSubmissionEmbed({
         fields: [
           {
             name: 'Student',
-            value: `**Name:** ${studentName}\n**Roll No:** ${rollNumber}\n**Status:** ${statusNote}`,
+            value: `**Name:** ${studentName}\n**Roll No:** ${rollNumber}\n**Email:** ${googleEmail ? truncate(googleEmail, 100) : 'Not shared'}\n**Status:** ${statusNote}`,
             inline: true
           },
           {

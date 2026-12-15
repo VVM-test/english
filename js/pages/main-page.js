@@ -13,6 +13,8 @@ import { clearStudentSession, loadStudentSession } from '../core/session-store.j
 import { enforceOsGateOrRedirect } from '../security/os-gate.js';
 import { ExamSecurityMonitor } from '../security/exam-monitor.js';
 import { collectDeviceDiagnostics } from '../security/device-telemetry.js';
+import { signInWithGoogleEmail, describeGoogleAuthError } from '../core/google-auth.js';
+import { saveStudentSession } from '../core/session-store.js';
 import { buildSubmissionEmbed } from '../discord/submission-embed.js';
 import { flushPendingDiscordQueue, sendDiscordPayload } from '../discord/transport.js';
 import { QuestionPalette } from '../exam/palette.js';
@@ -100,6 +102,45 @@ function initPortal() {
     li.textContent = tip;
     strategyList.appendChild(li);
   });
+
+  // Optional Google sign-in (email shared with the teacher only if the student chooses)
+  const googleBtn = document.getElementById('google-signin-btn');
+  const googleRemoveBtn = document.getElementById('google-remove-btn');
+  const googleStatus = document.getElementById('google-optin-status');
+  const renderGoogleState = () => {
+    const email = session.googleEmail || '';
+    if (googleStatus) {
+      googleStatus.textContent = email
+        ? `Teacher can contact you at ${email}`
+        : 'Sign in with Google to share your email. You can skip this.';
+    }
+    if (googleBtn) googleBtn.hidden = Boolean(email);
+    if (googleRemoveBtn) googleRemoveBtn.hidden = !email;
+  };
+  renderGoogleState();
+  if (googleBtn) {
+    googleBtn.addEventListener('click', async () => {
+      googleBtn.disabled = true;
+      googleBtn.textContent = 'Opening Google...';
+      try {
+        session.googleEmail = await signInWithGoogleEmail();
+        saveStudentSession(session);
+      } catch (err) {
+        if (googleStatus) googleStatus.textContent = describeGoogleAuthError(err);
+      } finally {
+        googleBtn.disabled = false;
+        googleBtn.textContent = 'Sign in with Google';
+        if (session.googleEmail) renderGoogleState();
+      }
+    });
+  }
+  if (googleRemoveBtn) {
+    googleRemoveBtn.addEventListener('click', () => {
+      delete session.googleEmail;
+      saveStudentSession(session);
+      renderGoogleState();
+    });
+  }
 
   document.getElementById('lobby-logout-btn').addEventListener('click', () => {
     clearExamProgress(test.testId, rollNumber);
@@ -375,6 +416,7 @@ function initPortal() {
       testTitle: test.title,
       studentName,
       rollNumber,
+      googleEmail: session.googleEmail || '',
       ...grade,
       timeTakenFormatted,
       sneakOutCount,
